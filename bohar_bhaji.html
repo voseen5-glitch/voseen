@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chhattisgarhi Food Recipe</title>
+
+<style>
+/* ===== RESET ===== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+.recipe-grid
+{
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+padding: 20px;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#fff;
+    padding:20px 10px;
+    text-align:center;
+}
+
+header h1{
+    color:#008c3a;
+    font-size:42px;
+}
+
+header h2{
+    color:#d10000;
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#555;
+    font-size:14px;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    background:#4f8fc9;
+}
+
+nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    list-style:none;
+}
+
+nav ul li{
+    margin:0;
+}
+
+nav ul li a{
+    display:block;
+    padding:15px 20px;
+    color:#fff;
+    text-decoration:none;
+    font-size:20px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    background:#2e6fa7;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-box{
+    display:flex;
+    justify-content:center;
+    padding:15px;
+    background:#fff;
+}
+
+.search-box input{
+    width:320px;
+    max-width:80%;
+    padding:10px;
+    border:2px solid #ffc400;
+    border-radius:4px 0 0 4px;
+    outline:none;
+}
+
+.search-box button{
+    padding:10px 15px;
+    border:none;
+    background:#ffc400;
+    cursor:pointer;
+    font-size:18px;
+    border-radius:0 4px 4px 0;
+}
+
+/* ===== MAIN SECTION ===== */
+.container{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:20px;
+    padding:20px;
+}
+.container {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+p {
+  color: #555;
+}
+
+.pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #e63946;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.pdf-btn i {
+    font-size: 20px;
+}
+
+/* Hover effect */
+.pdf-btn:hover {
+    background: #c1121f;
+    transform: scale(1.05);
+}
+/* ===== SIDEBAR ===== */
+.sidebar{
+    background:#fff;
+    padding:15px;
+    border-radius:8px;
+}
+
+.sidebar h3{
+    margin-bottom:15px;
+    color:#d10000;
+    text-align:center;
+}
+
+.sidebar .box{
+    background:#f0f0f0;
+    margin-bottom:15px;
+    padding:20px;
+    text-align:center;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* ===== CONTENT ===== */
+.content{
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+}
+
+.recipe-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fafafa;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.card form{
+width:100%;
+    height:100px;
+    object-fit:cover;
+
+}
+.card h4{
+    padding:10px;
+    text-align:center;
+    color:#333;
+}
+
+.card p{
+    padding:0 10px 15px;
+    font-size:14px;
+}
+
+/* ===== ABOUT ===== */
+.about{
+    margin-top:30px;
+}
+
+.about h2{
+    color:#008c3a;
+    margin-bottom:10px;
+}
+
+/* ===== SOCIAL ===== */
+.social{
+    margin-top:25px;
+    text-align:center;
+}
+
+.social a{
+    display:inline-block;
+    margin:8px;
+    background:#4f8fc9;
+    color:#fff;
+    width:45px;
+    height:45px;
+    line-height:45px;
+    border-radius:50%;
+    text-decoration:none;
+    font-size:22px;
+}
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+label {
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: block;
+    text-align: left;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+    margin-left: 0%;
+}
+
+input:focus, textarea:focus {
+    border-color: #4CAF50;
+    ;
+}
+
+/* Button */
+/*button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}*/
+
+button:hover {
+    background: #45a049;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#222;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        order:2;
+    }
+
+    .content{
+        order:1;
+    }
+}
+
+@media(max-width:600px){
+    header h1{
+        font-size:30px;
+    }
+
+    header h2{
+        font-size:22px;
+    }
+
+    nav ul li a{
+        font-size:16px;
+        padding:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h2>छत्तीसगढ़ी पकवान , खाइये और बनाइये</h2>
+    <h1>Chhattisgarhi Food Recipe</h1>
+    <p>Discover Traditional Chhattisgarh Taste</p>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About CG</a></li>
+<li><a href="#">Food Recipe</a></li>
+<li><a href="#">Add Recipe</a></li>
+<li><a href="#">Login</a></li>
+<li><a href="#">Contact</a></li>
+<li><a href="#">Order</a></li>
+</ul>
+</nav>
+
+<!-- SEARCH -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search your food...">
+    <button onclick="searchFood()">🔍</button>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>Services</h3>
+
+    <div class="box">📩 Send Recipe</div>
+    <div class="box">🎬 Video Gallery</div>
+    <div class="box">⭐ Review Us</div>
+    <div class="box">🥗 Healthy Tips</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<div class="recipe-grid" id="recipeGrid">
+
+<div class="card">
+<img src="C:\Users\STA-MADH-56\Desktop\Voseen\PROJECTWORK\CG food project\image gallery\bohar_bhaji.png" alt="">
+<h4>Bohar Bhaji</h4>
+<p>Traditional Chhattisgarhi curry made with mixed vegetables.</p>
+</div>
+
+<div class="card">
+<h3>Ingredient</h3>
+<ul>
+    <li>250 ग्राम बोहर भाजी</li>
+    <li>2-3 प्याज (दाल डालकर भी बना सकते हैं)</li>
+    <li>आवश्यकतानुसार दही (आम खट्टा या टमाटर)</li>
+    <li>1-2 हरी मिर्च</li>
+  </ul>
+  <h4>बघार के लिए:</h4>
+  <ul>
+    <li>2-3 चम्मच सरसों</li>
+    <li>3-4 सूखी मिर्च</li>
+    <li>3-4 लहसुन</li>
+    <li>स्वादानुसार नमक</li>
+  </ul><u><b>Key Details:</b></u>
+<br>
+Time: 30 minutes 
+</div>
+
+<div class="card">
+<h3>Steps:</h3>
+<ol type="1"></ol>
+  <li>1. सबसे पहले बोहर भाजी को छlठ लें और बोहर भाजी को धो कर थोड़ा सा पानी निथरने के लिए रख दें | कढ़ाई को गैस में चढ़ाएं और पानी डालें पानी को गर्म होने दे| पानी गर्म होने के बाद दही टमाटर या आम खट्टा या फिर इमली लेकर पानी में डाल दें|इसी में नमक डाल दें नमक अगर बाद में डालेंगे तो बहार भाजी में अंदर जाकर नहीं पकेगा बाद में भी डाल सकते हैं|</li>
+<details>
+    <summary style="color: blue; cursor: pointer;">See More</summary>
+    <ol start="6">
+        <li>2. जब उस में उबाल आने लगे तो बाहर प्याज़ या दाल को डाल दें उसके बाद बहार भाजी को डालें|बोहार भाजी जब उबल के पक जाए पूरा पानी सूख जाए उसके बाद उसे उतार दें l</li>
+<li>3. हमारा बहार भाजी अब तड़का देने के लिए तैयार है सबसे पहले कढ़ाई लेकर आई को गर्म करें कढ़ाई गर्म हो जाने के बाद उसमें थोड़ा सा तेल डालें तेल गर्म होने दे उसके बाद सरसों डाले सरसों को तड़कने दे सरसों तड़पने के बाद लहसुन मिर्ची डाल दें| जब सब सुनहरा होने लगे तो बहार भाजी जो अलग रखे हैं उसमें च्छोंक लगा दे |तड़का लगने के बाद थोड़ा सा ढक दें ताकि वह तड़का में पूरा मिल जाए|अभी हमारा सब्जी तैयार है इसे सर्व करें|</li>
+    </ol>
+</details>
+
+<!-- <p style="color: blue;">
+  See details click 
+  <a href="file.pdf" download>PDF</a>
+</p> -->
+</div>
+
+</div>
+<a href="bohar_bhaji_Recipe.pdf" download class="pdf-btn">
+        <i class="fa-solid fa-file-pdf"></i>
+        Download PDF
+    </a>
+    <div class="card form">
+   
+    <form>
+             <label>Your Suggestion</label>
+            <textarea rows="2" placeholder="Write your suggestion..." required></textarea><br>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+<div class="about">
+<h2>छत्तीसगढ़ का संक्षिप्त परिचय</h2>
+<p>
+Chhattisgarh is known for forests, tribal culture, rice production and delicious traditional foods.
+The cuisine is healthy, simple and full of natural ingredients.
+</p>
+</div>
+
+<div class="social">
+<h2>Connect With Us</h2>
+<a href="#">▶</a>
+<a href="#">f</a>
+<a href="#">🐦</a>
+<a href="#">📷</a>
+<a href="#">📞</a>
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2026 Chhattisgarhi Food Recipe | Designed by Harish Sahu
+</footer>
+
+<script>
+function searchFood(){
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+        let title = card.querySelector("h4").innerText.toLowerCase();
+
+        if(title.includes(input)){
+            card.style.display="block";
+        }else{
+            card.style.display="none";
+        }
+    });
+}
+
+document.querySelector("details").addEventListener("toggle", function() {
+  this.querySelector("summary").textContent = 
+    this.open ? "See Less" : "See More";
+});
+
+</script>
+
+</body>
+</html>
